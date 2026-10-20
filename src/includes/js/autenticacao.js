@@ -162,7 +162,7 @@
 		catch (erro) { if (erro.status === 401) location.assign('/login'); else window.alert(mensagemFalha(erro)); }
 		finally { navegando = false; }
 	};
-	window.cmsAuth = { fetch: requisicao, navigate: navegar };
+	window.cmsAuth = { fetch: requisicao, navigate: navegar, accessToken: async () => (await garantir()).access_token };
 	const login = document.querySelector('[data-jwt-login]');
 	const alternarSenha = login?.querySelector('[data-alternar-senha]');
 	if (alternarSenha) {

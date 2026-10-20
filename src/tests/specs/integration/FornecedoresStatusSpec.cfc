@@ -171,10 +171,38 @@ component extends="coldbox.system.testing.BaseTestCase" appMapping="/app" {
 						setup();
 						local.event = get( route = "/fornecedores/adicionar", headers = local.headers );
 						expect( local.event.getCurrentView() ).toBe( "fornecedores/adicionar" );
+						// O cadastro depende da API de token: a URL precisa invalidar o script anterior em cache.
+						expect( local.event.getRenderedContent() ).toInclude( "/includes/js/autenticacao.js?v=20261019-1" );
+						expect( local.event.getRenderedContent() ).toInclude( "/includes/js/fornecedor-cadastro.js?v=20261019-2" );
+						expect( local.event.getRenderedContent() ).toInclude( 'class="form-select" multiple required size="6"' );
+						expect( local.event.getRenderedContent() ).notToInclude( "bootstrap-select" );
 						setup();
 						local.event = post( route = "/fornecedores/adicionar", headers = local.headers, params = { nmFornecedor : '<script>alert(1)</script>', categorias : {} } );
 						expect( local.event.getStatusCode() ).toBe( 422 );
 						expect( local.event.getRenderedContent() ).notToInclude( '<script>alert(1)</script>' );
+						setup();
+						local.event = post( route = "/fornecedores/adicionar", headers = {
+							Authorization : local.headers.Authorization, "X-Requested-With" : "XMLHttpRequest"
+						}, params = { nmFornecedor : "", categorias : "" } );
+						expect( local.event.getStatusCode() ).toBe( 422 );
+						expect( deserializeJSON( local.event.getRenderedContent() ).error ).toBeTrue();
+						// JavaScript diferencia maiúsculas e minúsculas; deserializeJSON no CFML não detecta essa divergência.
+						expect( reFind( '"error"\s*:\s*true', local.event.getRenderedContent() ) ).toBeGT( 0 );
+						expect( reFind( '"message"\s*:', local.event.getRenderedContent() ) ).toBeGT( 0 );
+						local.categoriaAjax = criarCategoria();
+						local.nomeAjax = "Fornecedor XHR " & createUUID();
+						local.outraCategoriaAjax = criarCategoria();
+						setup();
+						local.event = post( route = "/fornecedores/adicionar", headers = {
+							Authorization : local.headers.Authorization, "X-Requested-With" : "XMLHttpRequest"
+						}, params = { nmFornecedor : local.nomeAjax, nrTelefone : "5511999999999", categorias : local.categoriaAjax & "," & local.outraCategoriaAjax } );
+						expect( local.event.getStatusCode() ).toBe( 201 );
+						expect( deserializeJSON( local.event.getRenderedContent() ).error ).toBeFalse();
+						local.fornecedorAjax = getWireBox().getInstance( "Fornecedor" ).where( "nmFornecedor", local.nomeAjax ).firstOrFail();
+						expect( arrayLen( local.fornecedorAjax.getCategorias() ) ).toBe( 2 );
+						// JavaScript diferencia maiúsculas e minúsculas; deserializeJSON no CFML não detecta essa divergência.
+						expect( reFind( '"error"\s*:\s*false', local.event.getRenderedContent() ) ).toBeGT( 0 );
+						expect( reFind( '"message"\s*:', local.event.getRenderedContent() ) ).toBeGT( 0 );
 						local.categoria = criarCategoria();
 						local.nome = "Fornecedor teste " & createUUID();
 						setup();

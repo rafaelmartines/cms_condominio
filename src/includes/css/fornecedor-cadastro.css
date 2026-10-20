@@ -1,0 +1,24 @@
+.fornecedor-cadastro { max-width: 52rem; padding-block: .5rem 1.5rem; }
+.fornecedor-cadastro .cadastro-voltar { color: var(--bs-secondary-color); text-decoration: none; min-height: 44px; }
+.fornecedor-cadastro .cadastro-voltar:hover { color: var(--bs-primary-text-emphasis); text-decoration: underline; }
+.fornecedor-cadastro .cadastro-icone { width: 44px; height: 44px; color: var(--bs-primary-text-emphasis); background: var(--bs-primary-bg-subtle); }
+.fornecedor-cadastro .cadastro-conteudo { padding: 1rem; }
+.fornecedor-cadastro .cadastro-acoes { padding: 1rem; background: var(--bs-tertiary-bg); border-radius: 0 0 1rem 1rem; }
+.fornecedor-cadastro .cadastro-acoes .btn { display: inline-flex; align-items: center; justify-content: center; }
+.fornecedor-cadastro .cadastro-opcionais summary:focus-visible { outline: 2px solid var(--bs-primary); outline-offset: 3px; border-radius: .5rem; }
+.fornecedor-cadastro .form-control,
+.fornecedor-cadastro .cadastro-acoes .btn {
+	min-height: 48px;
+	font-size: 1rem;
+	border-radius: .5rem;
+	padding: .75rem 1rem;
+}
+.fornecedor-cadastro .form-label { margin-bottom: .5rem; }
+.fornecedor-cadastro .form-text { margin-top: .5rem; line-height: 1.5; }
+.fornecedor-cadastro summary { cursor: pointer; min-height: 48px; }
+.fornecedor-cadastro .cadastro-opcionais { background: var(--bs-tertiary-bg); }
+.fornecedor-cadastro .form-select { font-size: 1rem; }
+@media (min-width: 576px) {
+	.fornecedor-cadastro .cadastro-conteudo { padding: 2rem; }
+	.fornecedor-cadastro .cadastro-acoes { padding: 1.25rem 2rem; }
+}

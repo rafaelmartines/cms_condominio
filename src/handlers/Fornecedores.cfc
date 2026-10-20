@@ -59,6 +59,10 @@ component extends="coldbox.system.EventHandler" {
 			include = "nmFornecedor,nmEmpresa,nrTelefone,txInstagram,categorias"
 		);
 		getInstance( "FornecedoresService" ).addFornecedor( local.dto );
+		if ( ( arguments.event.getHTTPHeader( "X-Requested-With", "" ) EQ "XMLHttpRequest" ) ) {
+			arguments.event.renderData( type = "json", statusCode = 201, data = { "error" : false, "message" : "Fornecedor cadastrado e publicado na lista." } );
+			return;
+		}
 		flash.put( "fornecedoresMensagem", "Fornecedor cadastrado e publicado na lista." );
 		relocate( uri = "/fornecedores/adicionar", statusCode = 303 );
 	}
@@ -93,6 +97,14 @@ component extends="coldbox.system.EventHandler" {
 		arguments.prc.erroNotificacao = arguments.exception;
 		if ( listFindNoCase( "InvalidHTTPMethod,TestController.relocate", arguments.exception.type ) )
 			throw( object = arguments.exception );
+		if ( arguments.faultAction EQ "criar" AND ( arguments.event.getHTTPHeader( "X-Requested-With", "" ) EQ "XMLHttpRequest" ) ) {
+			local.invalido = arguments.exception.type EQ "FornecedorInvalido";
+			arguments.event.renderData( type = "json", statusCode = local.invalido ? 422 : 500, data = {
+				"error" : true,
+				"message" : local.invalido ? arguments.exception.message : "Não foi possível concluir o cadastro. Tente novamente em instantes."
+			} );
+			return;
+		}
 		if ( arguments.exception.type EQ "FornecedorInvalido" AND arguments.faultAction EQ "criar" ) {
 			arguments.prc.dados = {};
 			for (
