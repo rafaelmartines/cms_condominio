@@ -1,5 +1,5 @@
 # Base image oficial da Ortus Solutions
-FROM ortussolutions/commandbox:lucee6
+FROM ortussolutions/commandbox:jre25-3.24.0
 
 # Define o diretório de trabalho dentro do container
 WORKDIR /app

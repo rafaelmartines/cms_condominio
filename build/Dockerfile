@@ -1,5 +1,5 @@
 # Usamos a imagem oficial do CommandBox com suporte a Java 21+ (necessário para Lucee 7)
-FROM ortussolutions/commandbox:lucee6-3.16.0
+FROM ortussolutions/commandbox:jre25-3.24.0
 
 # Informações sobre a sua aplicação
 LABEL maintainer="Rafael Alves Sequini Martines <rafael.martines@gmail.com>"
