@@ -1,7 +1,14 @@
 {
     "name":"cms_condominio",
+    "app": {
+        "cfengine": "lucee@7"
+    },
     "jvm":{
         "heapSize":"512",
-        "args": "-Duser.timezone=America/Sao_Paulo"
+        "args": [
+            "-Duser.timezone=America/Sao_Paulo",
+            "--enable-native-access=ALL-UNNAMED",
+            "--add-opens=java.base/java.lang=ALL-UNNAMED"
+        ]
     }
 }
