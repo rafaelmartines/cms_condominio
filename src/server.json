@@ -1,6 +1,7 @@
 {
     "name":"cms_condominio",
     "jvm":{
-        "heapSize":"512"
+        "heapSize":"512",
+        "args": "-Duser.timezone=America/Sao_Paulo"
     }
 }
